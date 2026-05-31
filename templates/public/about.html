@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us - BlogMS{% endblock %}
+{% block meta_description %}Learn more about BlogMS - A modern blog management system built with Django.{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<section class="bg-dark text-white py-5">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3 rounded-pill">
+                    <i class="bi bi-info-circle me-1"></i>About Us
+                </span>
+                <h1 class="display-5 fw-bold">About BlogMS</h1>
+                <p class="lead text-secondary">Empowering content creators with a modern blog management platform</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Our Mission</h2>
+                <p class="text-secondary">
+                    BlogMS is a modern blog management system designed to make content creation and management
+                    effortless. Built with Django and Bootstrap 5, it provides a seamless experience for both
+                    readers and content managers.
+                </p>
+                <p class="text-secondary">
+                    We believe that everyone should have access to powerful tools for sharing their ideas,
+                    stories, and knowledge with the world. BlogMS makes that possible with its intuitive
+                    interface and robust feature set.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="card border-0 shadow-sm text-center p-4">
+                            <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                            <h3 class="fw-bold">Rich Editor</h3>
+                            <p class="text-secondary small mb-0">CKEditor-powered rich text editing</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 shadow-sm text-center p-4">
+                            <i class="bi bi-shield-check display-4 text-success mb-3"></i>
+                            <h3 class="fw-bold">Secure</h3>
+                            <p class="text-secondary small mb-0">Protected dashboard with authentication</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 shadow-sm text-center p-4">
+                            <i class="bi bi-phone display-4 text-warning mb-3"></i>
+                            <h3 class="fw-bold">Responsive</h3>
+                            <p class="text-secondary small mb-0">Beautiful on every device</p>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card border-0 shadow-sm text-center p-4">
+                            <i class="bi bi-search display-4 text-info mb-3"></i>
+                            <h3 class="fw-bold">Searchable</h3>
+                            <p class="text-secondary small mb-0">Find articles instantly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Technology Stack</h2>
+            <p class="text-secondary">Built with modern, reliable technologies</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm text-center p-4 h-100">
+                    <h5 class="fw-bold text-success">Django 5+</h5>
+                    <p class="text-secondary small mb-0">Python Web Framework</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm text-center p-4 h-100">
+                    <h5 class="fw-bold text-primary">Bootstrap 5</h5>
+                    <p class="text-secondary small mb-0">CSS Framework</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm text-center p-4 h-100">
+                    <h5 class="fw-bold text-danger">CKEditor</h5>
+                    <p class="text-secondary small mb-0">Rich Text Editor</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card border-0 shadow-sm text-center p-4 h-100">
+                    <h5 class="fw-bold text-info">SQLite</h5>
+                    <p class="text-secondary small mb-0">Database</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}BlogMS - Modern Publishing Platform{% endblock %}
+
+{% block content %}
+<!-- Modern Clean Hero Section -->
+<section class="section-padding bg-alt">
+    <div class="container text-center pt-4 pb-5">
+        <span class="badge bg-primary text-white rounded-pill px-3 py-2 mb-4 typography-caption">A new way to publish</span>
+        
+        <h1 class="typography-hero-display mb-4 mx-auto" style="max-width: 900px;">
+            Share your ideas with the world, beautifully.
+        </h1>
+        
+        <p class="typography-lead mb-5 mx-auto" style="max-width: 600px;">
+            BlogMS provides a distraction-free, modern reading and writing experience built for creators who care about design.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'article_list' %}" class="button-primary">Start Reading</a>
+            <a href="{% url 'dashboard_login' %}" class="button-secondary-pill">Write an Article</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Editor's Picks -->
+<section class="section-padding bg-white border-top">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <p class="typography-caption text-primary mb-2">Featured</p>
+                <h2 class="typography-display-lg">Editor's Picks</h2>
+            </div>
+            <a href="{% url 'article_list' %}" class="text-primary fw-medium text-decoration-none d-none d-md-block">
+                View all articles &rarr;
+            </a>
+        </div>
+        
+        <div class="row g-4">
+            {% for article in featured_articles %}
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'article_detail' article.slug %}" class="text-decoration-none">
+                    <div class="modern-card">
+                        {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                        {% else %}
+                        <div class="w-100 bg-alt d-flex align-items-center justify-content-center border-bottom" style="height: 240px;">
+                            <i class="bi bi-hexagon text-muted" style="font-size: 3rem; opacity: 0.2;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="modern-card-body">
+                            <span class="typography-caption text-primary mb-2">{{ article.category.name }}</span>
+                            <h4 class="typography-body-strong mb-3 text-dark">{{ article.title }}</h4>
+                            <p class="typography-body mb-4" style="flex-grow: 1;">{{ article.content|striptags|truncatewords:15 }}</p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                                <span class="typography-caption text-muted m-0">{{ article.created_at|date:"M d, Y" }}</span>
+                                <span class="text-primary fw-medium" style="font-size: 0.9rem;">Read article &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="typography-lead text-muted">No featured articles currently.</p>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5 d-md-none">
+            <a href="{% url 'article_list' %}" class="button-secondary-pill w-100">View all articles</a>
+        </div>
+    </div>
+</section>
+
+<!-- Discover Categories -->
+<section class="section-padding bg-dark-section">
+    <div class="container text-center py-5">
+        <h2 class="typography-display-lg mb-3">Explore Topics</h2>
+        <p class="typography-lead mb-5 mx-auto" style="max-width: 600px;">Dive into our diverse collection of stories, tutorials, and insights across various categories.</p>
+        
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            {% for category in categories %}
+            <a href="{% url 'article_list' %}?category={{ category.slug }}" class="text-decoration-none">
+                <div class="px-4 py-3 rounded-pill bg-white text-dark fw-medium d-flex align-items-center gap-2" style="transition: transform 0.2s ease;" onmouseover="this.style.transform='translateY(-2px)';" onmouseout="this.style.transform='translateY(0)';">
+                    {{ category.name }}
+                    <span class="badge bg-alt text-muted rounded-pill ms-1">{{ category.articles.count }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

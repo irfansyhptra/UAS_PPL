@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} - BlogMS{% endblock %}
+{% block meta_description %}{{ article.content|striptags|truncatewords:30 }}{% endblock %}
+
+{% block content %}
+<!-- Clean Article Header -->
+<section class="bg-white pt-5 pb-4 border-bottom">
+    <div class="container text-center pt-5">
+        <a href="{% url 'article_list' %}?category={{ article.category.slug }}" class="badge bg-alt text-primary border rounded-pill px-3 py-2 mb-4 typography-caption text-decoration-none">
+            {{ article.category.name }}
+        </a>
+        <h1 class="typography-display-lg mx-auto mb-4 text-dark" style="max-width: 800px; line-height: 1.2;">
+            {{ article.title }}
+        </h1>
+        <div class="d-flex justify-content-center align-items-center gap-3 typography-body text-muted">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-calendar3"></i>
+                <span>{{ article.created_at|date:"F d, Y" }}</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Content Area -->
+<section class="py-5 bg-white">
+    <div class="container py-3">
+        
+        <!-- Featured Image -->
+        {% if article.image %}
+        <div class="text-center mb-5">
+            <img src="{{ article.image.url }}" class="img-fluid" style="max-width: 900px; width: 100%; border-radius: var(--rounded-lg); border: 1px solid var(--colors-border);" alt="{{ article.title }}">
+        </div>
+        {% endif %}
+
+        <!-- Article Body -->
+        <div class="article-body-content">
+            {{ article.content|safe }}
+            
+            <hr class="my-5">
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="{% url 'article_list' %}" class="button-secondary-pill">&larr; Back to articles</a>
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="typography-caption text-muted">Share:</span>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Related Articles -->
+{% if related_articles %}
+<section class="section-padding bg-alt border-top">
+    <div class="container" style="max-width: 1200px;">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <h3 class="typography-display-md m-0">Read more</h3>
+            <a href="{% url 'article_list' %}?category={{ article.category.slug }}" class="text-primary text-decoration-none fw-medium">View category &rarr;</a>
+        </div>
+        
+        <div class="row g-4">
+            {% for related in related_articles %}
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'article_detail' related.slug %}" class="text-decoration-none">
+                    <div class="modern-card">
+                        {% if related.image %}
+                        <img src="{{ related.image.url }}" alt="{{ related.title }}" style="height: 200px;">
+                        {% else %}
+                        <div class="w-100 bg-alt d-flex align-items-center justify-content-center border-bottom" style="height: 200px;">
+                            <i class="bi bi-hexagon text-muted" style="font-size: 2rem; opacity: 0.2;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="modern-card-body p-4">
+                            <h4 class="typography-body-strong mb-2 text-dark">{{ related.title }}</h4>
+                            <p class="typography-body mb-0" style="font-size: 0.95rem;">{{ related.content|striptags|truncatewords:12 }}</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

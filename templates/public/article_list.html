@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Articles - BlogMS{% endblock %}
+
+{% block content %}
+<section class="section-padding bg-alt min-vh-100">
+    <div class="container" style="max-width: 1200px;">
+        
+        <!-- Clean Search Header -->
+        <div class="row mb-5 pb-4 border-bottom align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h1 class="typography-display-lg mb-2">Explore.</h1>
+                <p class="typography-lead mb-0 text-muted">Discover insights, stories, and expertise.</p>
+            </div>
+            <div class="col-lg-5 ms-auto">
+                <form method="get" action="{% url 'article_list' %}" class="position-relative">
+                    <input type="text" name="q" class="search-input-pill" placeholder="Search articles..." value="{{ current_query }}">
+                    {% if current_category %}
+                    <input type="hidden" name="category" value="{{ current_category }}">
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <!-- Filter Links -->
+        <div class="d-flex flex-wrap gap-4 mb-5">
+            <a href="{% url 'article_list' %}" class="typography-body-strong {% if not current_category %}text-dark{% else %}text-muted{% endif %} text-decoration-none">
+                All Topics
+            </a>
+            {% for category in categories %}
+            <a href="{% url 'article_list' %}?category={{ category.slug }}{% if current_query %}&q={{ current_query }}{% endif %}"
+               class="typography-body-strong {% if current_category == category.slug %}text-dark{% else %}text-muted{% endif %} text-decoration-none">
+                {{ category.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        {% if current_query %}
+        <div class="mb-4">
+            <p class="typography-body">Search results for: <strong>"{{ current_query }}"</strong></p>
+        </div>
+        {% endif %}
+
+        <!-- Articles Grid -->
+        <div class="row g-4">
+            {% for article in articles %}
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'article_detail' article.slug %}" class="text-decoration-none">
+                    <div class="modern-card">
+                        {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}">
+                        {% else %}
+                        <div class="w-100 bg-alt d-flex align-items-center justify-content-center border-bottom" style="height: 240px;">
+                            <i class="bi bi-hexagon text-muted" style="font-size: 3rem; opacity: 0.2;"></i>
+                        </div>
+                        {% endif %}
+                        <div class="modern-card-body">
+                            <span class="typography-caption text-primary mb-2">{{ article.category.name }}</span>
+                            <h4 class="typography-body-strong mb-3 text-dark">{{ article.title }}</h4>
+                            <p class="typography-body mb-4" style="flex-grow: 1;">{{ article.content|striptags|truncatewords:15 }}</p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                                <span class="typography-caption text-muted m-0">{{ article.created_at|date:"M d, Y" }}</span>
+                                <span class="text-primary fw-medium" style="font-size: 0.9rem;">Read article &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <div class="py-5">
+                    <i class="bi bi-search text-muted mb-3" style="font-size: 3rem; opacity: 0.5;"></i>
+                    <h4 class="typography-display-md text-dark">No articles found.</h4>
+                    <p class="typography-body text-muted">Try adjusting your search or category filters.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div class="mt-5 pt-5 border-top">
+            {% include 'components/pagination.html' %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
